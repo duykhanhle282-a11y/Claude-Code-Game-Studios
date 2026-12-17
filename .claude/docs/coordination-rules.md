@@ -52,6 +52,10 @@ must NOT be parallelised.
 Multiple independent Claude Code *sessions* coordinated via a shared task list.
 Opt-in only — read `.claude/docs/agent-teams.md` on demand before proposing one.
 
+## Bounded Task Orchestration
+
+For multi-part requests needing explicit ownership, limits, task status, and integration checks, use `/orchestrate-work`. It describes bounded subagent delegation; it does not enable unsupported agent spawning or authorize persistent/self-replicating processes. See `.claude/docs/agent-teams.md` for the separate experimental multi-session feature.
+
 ## Parallel Task Protocol
 
 When an orchestration skill spawns multiple independent agents:

@@ -3,24 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thành Phố Ngân Thủ — Văn phòng 3D</title>
+  <title>Agent Studio — Văn phòng 3D</title>
   <style>
     * { box-sizing: border-box; }
-    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #111820; color: #f4e8c8; font: 15px system-ui, sans-serif; }
-    canvas { display: block; }
-    #hud { position: fixed; z-index: 2; top: 18px; left: 20px; padding: 14px 18px; border: 1px solid #d2ad68; background: #101a20dd; line-height: 1.7; }
-    #reticle { position: fixed; z-index: 2; inset: 50% auto auto 50%; transform: translate(-50%,-50%); color: #f6d27a; font-size: 27px; pointer-events:none; }
-    #help { position:fixed; z-index:2; bottom:18px; left:50%; transform:translateX(-50%); padding:10px 16px; background:#101a20dd; border:1px solid #667781; text-align:center; }
-    #start { position:fixed; z-index:3; inset:0; display:grid; place-items:center; background:#101820cc; text-align:center; }
-    #start button { border:0; padding:14px 24px; background:#d5ad61; color:#1b2227; font-weight:700; font-size:17px; cursor:pointer; }
-    #start p { max-width:520px; margin:14px auto; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #101923; color: #eef1e8; font: 14px system-ui, sans-serif; }
+    canvas { display:block; }
+    #topbar { position:fixed; z-index:2; top:16px; left:18px; padding:12px 16px; background:#111c26e8; border:1px solid #546873; }
+    #topbar h1 { font-size:16px; margin:0 0 4px; letter-spacing:.07em; }
+    #topbar p { margin:0; color:#aabac0; font-size:12px; }
+    #stats { position:fixed; z-index:2; right:18px; top:16px; padding:12px 16px; background:#111c26e8; border:1px solid #546873; line-height:1.7; }
+    #detail { position:fixed; z-index:2; right:18px; bottom:18px; width:290px; padding:16px; background:#111c26ed; border:1px solid #546873; display:none; }
+    #detail h2 { font-size:17px; margin:0 0 6px; }
+    #detail p { color:#bcc8c7; line-height:1.5; margin:7px 0; }
+    #detail label { display:block; margin-top:12px; font-size:12px; color:#99adb3; }
+    select, button { font:inherit; }
+    select { width:100%; margin:5px 0 8px; padding:9px; color:#eef1e8; background:#24343d; border:1px solid #526872; }
+    button { padding:9px 12px; border:0; background:#d2ac67; color:#162129; font-weight:700; cursor:pointer; }
+    #detail button { width:100%; }
+    #help { position:fixed; z-index:2; left:50%; bottom:17px; transform:translateX(-50%); padding:9px 14px; background:#111c26df; color:#c8d0ce; border:1px solid #546873; font-size:12px; white-space:nowrap; }
   </style>
 </head>
 <body>
-  <div id="hud"><strong>THÀNH PHỐ NGÂN THỦ · VĂN PHÒNG</strong><br><span id="score">Mục tiêu: 0/4</span><br>Đạn: <span id="ammo">12</span></div>
-  <div id="reticle">+</div>
-  <div id="help">WASD di chuyển · Chuột ngắm · Click bắn · ESC nhả chuột</div>
-  <div id="start"><div><h1>Văn phòng đội Ngân Thủ</h1><p>Không gian tập bắn 3D dựng theo prototype Godot. Nhấn nút để vào văn phòng, di chuyển và bắn các bia đỏ.</p><button id="enter">VÀO VĂN PHÒNG</button></div></div>
+  <header id="topbar"><h1>AGENT STUDIO · PHÒNG ĐIỀU PHỐI 3D</h1><p>Không gian trực quan hóa trưởng nhóm, agent chuyên môn và luồng giao việc</p></header>
+  <aside id="stats"><strong>ĐỘI AGENT</strong><br><span id="agent-count">0 agent</span><br><span id="task-count">0 nhiệm vụ</span></aside>
+  <section id="detail"><h2 id="agent-name"></h2><p id="agent-role"></p><p id="agent-task"></p><label for="task-select">GIAO ĐẦU VIỆC</label><select id="task-select"></select><button id="assign">GIAO VIỆC CHO AGENT</button></section>
+  <div id="help">Kéo chuột để xoay · Cuộn để phóng to · Nhấn agent để xem và giao việc</div>
   <script type="module" src="/main.js"></script>
 </body>
 </html>

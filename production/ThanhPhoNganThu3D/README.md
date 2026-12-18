@@ -6,7 +6,7 @@ A small Godot 4 first-person 3D vertical slice using procedural meshes (no exter
 
 Open this folder (`production/ThanhPhoNganThu3D`) as a Godot 4 project and press **F6/F5** (or run `project.godot`). Controls: **WASD** move, **mouse** aim, **left click** fire, **Esc** release the mouse; click to capture it again.
 
-A matching interactive browser preview lives in `web-preview/`. Use `npm install` and `npm run dev` from that folder, then click **VÀO VĂN PHÒNG**; it uses Three.js as a standalone preview, not as a Godot export.
+An interactive 3D agent-office visualization lives in `web-preview/`. It shows a coordinator with specialist agents at desks, reporting links and a task-assignment panel. Use `npm install` and `npm run dev` from that folder. Drag with the right mouse button to orbit, scroll to zoom, and click an agent to inspect and assign work. It uses Three.js as a standalone visualization, not as a Godot export or a live connection to Claude Code.
 
 The supplied `reference/ThanhPhoNganThu_Code4_V17_4_SHA256_ED25519.cpp` is preserved as a large standalone console/server-oriented C++ foundation. This prototype captures its Vietnamese city/game identity and begins the separately marked 3D integration phase; it does **not** yet call into that C++ runtime. Authentication, online services, persistence, economy, vehicles and multiplayer are not wired into this Godot slice. Keep the C++ runtime authoritative until a deliberate bridge/API is designed.
 
